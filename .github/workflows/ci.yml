@@ -37,26 +37,45 @@ jobs:
   build-docker:
     needs: changes
     if: needs.changes.outputs.docker == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/build-docker.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    uses: jaudiger/reusable-workflows/.github/workflows/build-docker.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
     with:
-      paths: &docker_paths |
-        images/base
-        images/variants
+      dockerfiles: &dockerfiles |
+        images/base/Dockerfile.core
+        images/base/Dockerfile.c
+        images/base/Dockerfile.devops
+        images/base/Dockerfile.go
+        images/base/Dockerfile.java
+        images/base/Dockerfile.nodejs
+        images/base/Dockerfile.python
+        images/base/Dockerfile.rust
+        images/base/Dockerfile.rust-embedded
+        images/base/Dockerfile.texlive
+      dockerfile-images: |
+        fedora-core-base-image
+        fedora-c-base-image
+        fedora-devops-base-image
+        fedora-go-base-image
+        fedora-java-base-image
+        fedora-nodejs-base-image
+        fedora-python-base-image
+        fedora-rust-base-image
+        fedora-rust-base-image-embedded
+        fedora-texlive-base-image
 
   lint-docker:
     needs: changes
     if: needs.changes.outputs.docker == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-docker.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-docker.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
     with:
-      paths: *docker_paths
+      dockerfiles: *dockerfiles
 
   lint-shell:
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-shell.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-shell.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
 
   lint-actions:
     needs: changes
     if: needs.changes.outputs.workflows == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-github-actions.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-github-actions.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
 
   ci:
     if: always()
