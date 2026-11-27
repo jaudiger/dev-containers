@@ -17,6 +17,7 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
+      docker: ${{ steps.filter.outputs.docker }}
       workflows: ${{ steps.filter.outputs.workflows }}
     steps:
       - name: Checkout
@@ -27,8 +28,27 @@ jobs:
         id: filter
         with:
           filters: |
+            docker:
+              - '**/Dockerfile*'
+              - '.github/workflows/ci.yml'
             workflows:
               - '.github/workflows/**'
+
+  build-docker:
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
+    uses: jaudiger/reusable-workflows/.github/workflows/build-docker.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    with:
+      paths: &docker_paths |
+        images/base
+        images/variants
+
+  lint-docker:
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-docker.yml@6d49af28a19223af7709f7cb8c558d528554c617
+    with:
+      paths: *docker_paths
 
   lint-shell:
     uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-shell.yml@6d49af28a19223af7709f7cb8c558d528554c617
@@ -40,7 +60,7 @@ jobs:
 
   ci:
     if: always()
-    needs: [lint-shell, lint-actions]
+    needs: [build-docker, lint-docker, lint-shell, lint-actions]
     runs-on: ubuntu-latest
     steps:
       - name: Verify all required checks passed
