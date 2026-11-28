@@ -30,7 +30,7 @@ RUN set -eux; \
     # Install K3d
     curl -sSL https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash; \
     # Install Terraform
-    sudo dnf config-manager --add-repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo; \
+    sudo dnf config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo; \
     sudo dnf install -y terraform; \
     # Install Terraform tools
     curl -sSL $(curl -sSL https://api.github.com/repos/terraform-docs/terraform-docs/releases/latest | jq -r '.assets[] | select(.name|match("linux-amd64")) | .browser_download_url') -o /tmp/terraform-docs.tar.gz; \
