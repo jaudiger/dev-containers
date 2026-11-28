@@ -37,45 +37,46 @@ jobs:
   build-docker:
     needs: changes
     if: needs.changes.outputs.docker == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/build-docker.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
+    uses: jaudiger/reusable-workflows/.github/workflows/build-docker.yml@77e9b299266d6b3ff89ae11b0f0db6076d953478
     with:
       dockerfiles: &dockerfiles |
-        images/base/Dockerfile.core
-        images/base/Dockerfile.c
-        images/base/Dockerfile.devops
-        images/base/Dockerfile.go
-        images/base/Dockerfile.java
-        images/base/Dockerfile.nodejs
-        images/base/Dockerfile.python
-        images/base/Dockerfile.rust
-        images/base/Dockerfile.rust-embedded
-        images/base/Dockerfile.texlive
-      dockerfile-images: |
-        fedora-core-base-image
-        fedora-c-base-image
-        fedora-devops-base-image
-        fedora-go-base-image
-        fedora-java-base-image
-        fedora-nodejs-base-image
-        fedora-python-base-image
-        fedora-rust-base-image
-        fedora-rust-base-image-embedded
-        fedora-texlive-base-image
+        [
+          {"path":"images/base/Dockerfile.core","name":"fedora-core-base-image"},
+          {"path":"images/base/Dockerfile.c","name":"fedora-c-base-image"},
+          {"path":"images/base/Dockerfile.devops","name":"fedora-devops-base-image"},
+          {"path":"images/base/Dockerfile.go","name":"fedora-go-base-image"},
+          {"path":"images/base/Dockerfile.java","name":"fedora-java-base-image"},
+          {"path":"images/base/Dockerfile.nodejs","name":"fedora-nodejs-base-image"},
+          {"path":"images/base/Dockerfile.python","name":"fedora-python-base-image"},
+          {"path":"images/base/Dockerfile.rust","name":"fedora-rust-base-image"},
+          {"path":"images/base/Dockerfile.rust-embedded","name":"fedora-rust-base-image-embedded"},
+          {"path":"images/base/Dockerfile.texlive","name":"fedora-texlive-base-image"},
+          {"path":"images/variants/core/Dockerfile"},
+          {"path":"images/variants/c/Dockerfile"},
+          {"path":"images/variants/devops/Dockerfile"},
+          {"path":"images/variants/go/Dockerfile"},
+          {"path":"images/variants/java/Dockerfile"},
+          {"path":"images/variants/markdown/Dockerfile"},
+          {"path":"images/variants/nodejs/Dockerfile"},
+          {"path":"images/variants/openapi/Dockerfile"},
+          {"path":"images/variants/python/Dockerfile"},
+          {"path":"images/variants/rust/Dockerfile"}
+        ]
 
   lint-docker:
     needs: changes
     if: needs.changes.outputs.docker == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-docker.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-docker.yml@77e9b299266d6b3ff89ae11b0f0db6076d953478
     with:
       dockerfiles: *dockerfiles
 
   lint-shell:
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-shell.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-shell.yml@77e9b299266d6b3ff89ae11b0f0db6076d953478
 
   lint-actions:
     needs: changes
     if: needs.changes.outputs.workflows == 'true'
-    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-github-actions.yml@92ca617cfc2a294a0fc8689344cbbd997636113f
+    uses: jaudiger/reusable-workflows/.github/workflows/static-analysis-github-actions.yml@77e9b299266d6b3ff89ae11b0f0db6076d953478
 
   ci:
     if: always()

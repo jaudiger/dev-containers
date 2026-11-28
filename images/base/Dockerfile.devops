@@ -56,7 +56,3 @@ RUN set -eux; \
     # Clean step
     sudo dnf remove -y openssl dnf-plugins-core unzip; \
     sudo dnf clean all
-
-# Copy the configuration
-COPY --chown=${USER_UID}:${USER_GID} ./misc/.kube /home/${USERNAME}/.kube
-COPY --chown=${USER_UID}:${USER_GID} ./misc/.ssh /home/${USERNAME}/.ssh

@@ -92,6 +92,10 @@ while [[ "$#" -gt 0 ]]; do
   esac
 done
 
+if [[ -n ${VARIANT} && ${VARIANT} != core ]]; then
+    build_dev_image fedora core "${PLATFORM}"
+fi
+
 if [[ -z ${VARIANT} ]]; then
     for variant in "${VARIANTS[@]}"
     do

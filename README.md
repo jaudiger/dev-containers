@@ -20,7 +20,6 @@ All of the containers are based on a [common base image](./images/base/Dockerfil
 
 To use this repository, follow these steps:
 
-1. Run the `dev-container-sync-config` script to pull the necessary configuration files from your system.
-2. Build the desired dev container using the `dev-container-sync-images -v VARIANT` command where `VARIANT` is the name of the container you want to build.
-3. Create the `.devcontainer` folder inside your project using the `dev-container-create -v VARIANT` command. Warning: this command must be called from the root of your project.
-4. Open the folder of your project with your IDE. It should detect the `.devcontainer` configuration and offer to reopen the project inside the container.
+1. Build the desired base image using `dev-container-sync-images -v VARIANT`, where `VARIANT` is the name of the container you want to build.
+2. Create the `.devcontainer` folder inside your project using `dev-container-create -v VARIANT`. This command must be called from the root of your project.
+3. Open the project with your IDE. It should detect the `.devcontainer` configuration and offer to reopen the project inside the container.

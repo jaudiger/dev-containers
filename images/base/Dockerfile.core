@@ -31,8 +31,3 @@ RUN set -eux; \
     mkdir -p ${HOME}/.cache; \
     # Clean step
     sudo dnf clean all
-
-# Copy the configuration
-COPY --chown=${USER_UID}:${USER_GID} ./misc/.config /home/${USERNAME}/.config
-COPY --chown=${USER_UID}:${USER_GID} ./misc/.kube /home/${USERNAME}/.kube
-COPY --chown=${USER_UID}:${USER_GID} ./misc/.ssh /home/${USERNAME}/.ssh

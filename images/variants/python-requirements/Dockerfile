@@ -11,7 +11,6 @@ RUN [[ ! -z "${ADDITIONAL_PACKAGES}" ]] \
     || true
 
 # Add requirements
-ARG REQUIREMENTS_FILE=./requirements.txt
-COPY ${REQUIREMENTS_FILE} /tmp/requirements.txt
-RUN pip install --no-cache-dir --user -r /tmp/requirements.txt; \
-    sudo rm /tmp/requirements.txt
+ARG REQUIREMENTS_FILE=requirements.txt
+RUN --mount=type=bind,source=${REQUIREMENTS_FILE},target=/tmp/requirements.txt \
+    python -m pip install --no-cache-dir --user -r /tmp/requirements.txt
