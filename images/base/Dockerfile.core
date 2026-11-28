@@ -9,25 +9,25 @@ ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
 
 RUN set -eux; \
-    groupadd --gid ${USER_GID} ${USERNAME}; \
-    useradd --uid ${USER_UID} --gid ${USER_GID} -m ${USERNAME}; \
-    usermod -a -G wheel ${USERNAME}; \
+    groupadd --gid "${USER_GID}" "${USERNAME}"; \
+    useradd --uid "${USER_UID}" --gid "${USER_GID}" -m "${USERNAME}"; \
+    usermod -a -G wheel "${USERNAME}"; \
     echo '%wheel ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
-
-# Switch to the new user
-USER ${USERNAME}
 
 # Configure the image
 RUN set -eux; \
     # Disable unwanted repositories
-    sudo dnf update --refresh -y; \
-    sudo dnf install -y dnf-plugins-core; \
-    sudo dnf config-manager setopt fedora-cisco-openh264.enabled=0; \
-    sudo dnf remove -y dnf-plugins-core; \
+    dnf config-manager setopt fedora-cisco-openh264.enabled=0; \
+    dnf upgrade --refresh -y; \
     # Default packages
-    sudo dnf install -y bash-completion nano openssh which git; \
-    sudo sh -c "$(curl -sSL https://starship.rs/install.sh)" -- -y; \
-    # Initialize cache folder (for correct user permission)
-    mkdir -p ${HOME}/.cache; \
+    dnf install -y bash-completion nano openssh-clients which git; \
+    sh -c "$(curl -sSL https://starship.rs/install.sh)" -- -y; \
     # Clean step
-    sudo dnf clean all
+    dnf clean all
+
+# Switch to the new user
+USER ${USERNAME}
+
+RUN set -eux; \
+    # Initialize cache folder (for correct user permission)
+    mkdir -p "${HOME}/.cache"
