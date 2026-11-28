@@ -1,7 +1,7 @@
 ###
 ### Core Base Image
 ###
-FROM docker.io/library/fedora:42
+FROM docker.io/library/fedora:45
 
 # Create the user
 ARG USERNAME=container
