@@ -49,7 +49,7 @@ jobs:
           {"path":"images/base/Dockerfile.nodejs","name":"fedora-nodejs-base-image"},
           {"path":"images/base/Dockerfile.python","name":"fedora-python-base-image"},
           {"path":"images/base/Dockerfile.rust","name":"fedora-rust-base-image"},
-          {"path":"images/base/Dockerfile.rust-embedded","name":"fedora-rust-base-image-embedded"},
+          {"path":"images/base/Dockerfile.rust-embedded","name":"fedora-rust-embedded-base-image"},
           {"path":"images/base/Dockerfile.texlive","name":"fedora-texlive-base-image"},
           {"path":"images/variants/core/Dockerfile"},
           {"path":"images/variants/c/Dockerfile"},
@@ -60,7 +60,8 @@ jobs:
           {"path":"images/variants/nodejs/Dockerfile"},
           {"path":"images/variants/openapi/Dockerfile"},
           {"path":"images/variants/python/Dockerfile"},
-          {"path":"images/variants/rust/Dockerfile"}
+          {"path":"images/variants/rust/Dockerfile"},
+          {"path":"images/variants/rust-embedded/Dockerfile"}
         ]
 
   lint-docker:

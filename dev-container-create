@@ -4,6 +4,8 @@
 # All rights reserved.
 #
 
+set -euo pipefail
+
 print_usage_and_exit () {
     echo "Usage: $0 [OPTIONS]"
     echo "  OPTIONS:"
@@ -12,7 +14,7 @@ print_usage_and_exit () {
     echo "    -v, --variant: Variant used"
     echo "    --help: Display this help and exit"
 
-    exit 1
+    exit "${1:-1}"
 }
 
 # Default constants
@@ -20,44 +22,34 @@ VARIANT="core"
 FORCE=0
 COPY=0
 
-readonly DEV_CONTAINER_PATH="${HOME}/Development/git-repositories/jaudiger/dev-containers"
+DEV_CONTAINER_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+readonly DEV_CONTAINER_PATH
 readonly DEVCONTAINER_FOLDER_NAME=".devcontainer"
 
 # Option parsing
 while [[ "$#" -gt 0 ]]; do
   case "${1}" in
-    -c)
+    -c|--copy)
         COPY=1
         shift 1
     ;;
 
-    --copy)
-        COPY=1
-        shift 1
-    ;;
-
-    -f)
+    -f|--force)
         FORCE=1
         shift 1
     ;;
 
-    --force)
-        FORCE=1
-        shift 1
-    ;;
-
-    -v)
-        VARIANT=${2}
-        shift 2
-    ;;
-
-    --variant)
+    -v|--variant)
+        if [[ "$#" -lt 2 || -z "${2}" ]]; then
+            echo "Missing value for ${1}." >&2
+            print_usage_and_exit
+        fi
         VARIANT=${2}
         shift 2
     ;;
 
     --help)
-        print_usage_and_exit
+        print_usage_and_exit 0
     ;;
 
     -*)
@@ -66,24 +58,28 @@ while [[ "$#" -gt 0 ]]; do
     ;;
 
     *)
-        break
+        echo "Invalid argument: ${1}" >&2
+        print_usage_and_exit
     ;;
   esac
 done
 
 # Create symbolic links
 COMMON_PATH=${DEV_CONTAINER_PATH}/images/variants/${VARIANT}
+if [[ ! -f "${COMMON_PATH}/Dockerfile" || ! -f "${COMMON_PATH}/devcontainer.json" ]]; then
+    echo "Unknown variant: ${VARIANT}" >&2
+    exit 1
+fi
 CURRENT_DIR_NAME=${PWD##*/}
 
 if [[ "${CURRENT_DIR_NAME}" = "${DEVCONTAINER_FOLDER_NAME}" ]]; then
-    if [[ -f "Dockerfile" ]] || [[ -f "devcontainer.json" ]]; then
+    if [[ -f "Dockerfile" || -f "devcontainer.json" ]]; then
         if [[ ${FORCE} = 0 ]]; then
             echo "At least, one of the devcontainer files already exist. Script aborting"
             exit 1
         fi
 
-        rm Dockerfile
-        rm devcontainer.json
+        rm -f Dockerfile devcontainer.json
     fi
 
     if [[ ${COPY} = 0 ]]; then

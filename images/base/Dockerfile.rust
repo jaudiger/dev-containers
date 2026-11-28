@@ -15,8 +15,7 @@ RUN set -eux; \
     ${HOME}/.cargo/bin/rustup component add rust-docs; \
     ${HOME}/.cargo/bin/rustup component add rust-src; \
     ${HOME}/.cargo/bin/rustup component add rustfmt; \
-    ${HOME}/.cargo/bin/rustup component add rls; \
-    ${HOME}/.cargo/bin/rustup component add rust-analysis; \
+    ${HOME}/.cargo/bin/rustup component add rust-analyzer; \
     ${HOME}/.cargo/bin/rustup component add clippy; \
     ${HOME}/.cargo/bin/rustup component add llvm-tools-preview; \
     (${HOME}/.cargo/bin/rustup component add miri || true); \

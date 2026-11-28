@@ -9,7 +9,7 @@ ARG USER_GID=${USER_UID}
 
 RUN set -eux; \
     # Install packages + Docker + Ansible
-    sudo dnf install -y openssl dnf-plugins-core unzip make jq wget moby-engine docker-compose ansible; \
+    sudo dnf install -y openssl unzip make jq wget moby-engine docker-compose ansible; \
     # Override docker group ID to match with host
     sudo groupmod -g 978 docker; \
     # Add current user to docker group
@@ -30,7 +30,7 @@ RUN set -eux; \
     # Install K3d
     curl -sSL https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash; \
     # Install Terraform
-    sudo dnf config-manager --add-repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo; \
+    sudo dnf config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo; \
     sudo dnf install -y terraform; \
     # Install Terraform tools
     curl -sSL $(curl -sSL https://api.github.com/repos/terraform-docs/terraform-docs/releases/latest | jq -r '.assets[] | select(.name|match("linux-amd64")) | .browser_download_url') -o /tmp/terraform-docs.tar.gz; \
@@ -54,5 +54,5 @@ RUN set -eux; \
     /tmp/gcp-install.sh --disable-prompts --install-dir=/home/${USERNAME}/.gcloud; \
     rm -rf /tmp/gcp-install.sh; \
     # Clean step
-    sudo dnf remove -y openssl dnf-plugins-core unzip; \
+    sudo dnf remove -y openssl unzip; \
     sudo dnf clean all
